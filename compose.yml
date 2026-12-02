@@ -7,6 +7,8 @@ services:
     volumes:
       - ./ftpserver/vsftpd.conf:/etc/vsftpd.conf
       - ./home:/home
+      - ./datos/texto.txt:/etc/vsftpd/welcome.banner
+      - ./ftpserver/vsftpd.chroot_list:/etc/vsftpd/chroot.list
   cliente:
     build: ./docker/cliente
     hostname: cliente
